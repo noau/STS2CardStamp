@@ -1,0 +1,12 @@
+{
+  "STS2CARDSTAMP.mod_title": "Card Stamp",
+  "STS2CARDSTAMP-SHOW_STAMPS.title": "Show stamps on cards",
+  "STS2CARDSTAMP-RESCAN_HISTORY.title": "Scan run history again (safe to repeat)",
+  "STS2CARDSTAMP-RESCAN.title": "Rescan",
+  "STS2CARDSTAMP-RESET_PROFILE.title": "Clear this profile's stamps (Rescan restores them)",
+  "STS2CARDSTAMP-RESET.title": "Reset",
+  "STS2CARDSTAMP-SUMMARY.title": "This profile: {Count} stamped cards ({Detail})",
+  "STS2CARDSTAMP-SCAN_RESULT.title": "Rescanned {Runs} runs: {Eligible} eligible wins, {New} new stamps.",
+  "STS2CARDSTAMP-RESET_RESULT.title": "Stamps of this profile were cleared. Press Rescan to restore them from run history.",
+  "STS2CARDSTAMP-NO_PROFILE.title": "No active profile."
+}

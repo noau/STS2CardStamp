@@ -1,0 +1,51 @@
+[h1]Card Stamp · 卡牌贴标[/h1]
+[b]English[/b]
+Win a standard run with a card in your final deck and that card earns a permanent stamp for the Ascension level you won on — like Balatro's joker stickers, but for Slay the Spire 2 cards. Stamps (A0–A10) show on cards everywhere, a new "Card Stamps" compendium page tracks your collection per card pool, past wins are backfilled from your run history, and a small settings page lets you toggle/reset/rescan. Pure cosmetic, no gameplay changes.
+
+[b]中文[/b]
+用一张卡在标准单人模式中赢下一局，牌组里的这张卡就会永久获得对应进阶的贴标（A0–A10）——像 Balatro 的小丑贴纸一样记录你的通关历程。贴标会显示在牌组、选牌、图鉴、检视和手牌上；百科大全新增“卡牌贴标”页，按角色/卡池查看收集进度；首次启用自动回填历史通关记录；设置页可开关显示、重新扫描、重置。纯外观，不改玩法、不改存档。
+
+[hr][/hr]
+
+[h2]Features[/h2]
+[list]
+[*][b]A0-A10 stamps[/b] - 11 tiers, one per Ascension level. Cards show the highest stamp they have earned; winning at a higher Ascension also counts all lower ones.
+[*][b]Shown on cards everywhere[/b] - deck, card rewards, shop, events, card library, inspect screen and even in combat (small badge in the top-right corner of the card). Cards without a stamp show a dark iron empty slot.
+[*][b]Compendium page[/b] - Card Stamps page under the Compendium: pool tabs for every character and Colorless, per-pool progress (A2/A1/A0 counts), an "only show stamped cards" filter, and a list of every card with its achieved tiers. Click a card to inspect it.
+[*][b]History backfill[/b] - on first launch it scans your profile's run history, so past wins count immediately. A Rescan button is in the settings.
+[*][b]Settings[/b] - Main menu -> Mod Configuration -> Card Stamp: toggle stamps on/off, rescan history, reset this profile's stamps.
+[*][b]Localization[/b] - English and Simplified Chinese (other languages fall back to English).
+[/list]
+
+[h2]Rules[/h2]
+[list]
+[*]Only [b]standard single-player wins[/b] count. Daily, custom/seeded runs, Blitz, Dread, co-op and abandoned runs do not.
+[*]Every card in your final deck that belongs to a formal card pool gets the stamp; upgrades and enchantments count as the base card. Curses, statuses, quests and token cards (like Shiv) do not.
+[*]No gameplay changes - pure cosmetic (affects_gameplay: false). It never writes to your saves.
+[/list]
+
+[h2]Requirements[/h2]
+[list]
+[*]Slay the Spire 2 public-beta [b]v0.115.0[/b]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib[/url]
+[/list]
+
+Note: as with any mod, the game keeps modded progress on a separate profile and Steam achievements are disabled while mods are loaded.
+
+[hr][/hr]
+
+[h2]中文说明[/h2]
+[list]
+[*]A0–A10 共 11 档贴标，卡面只显示最高档；高进阶通关同时视为达成所有更低档。未获得贴标的卡显示黑铁空位章。
+[*]牌组、奖励选牌、商店、事件、卡牌图鉴、检视和战斗手牌上都会显示贴标。
+[*]百科大全新增“卡牌贴标”页：角色/无色页签、每个卡池的收集进度与各档数量、“只看已有贴标”筛选、卡牌列表（点击可查看卡牌）。
+[*]首次启用自动扫描历史通关记录并回填；设置页可开关显示、重新扫描、重置。
+[*]规则：仅标准单人胜利算数（每日、自定义/种子、Blitz、Dread、联机、放弃不算）；升级/附魔归并到基础卡，诅咒/状态/任务/衍生牌不算。
+[*]纯外观，不改玩法、不改存档。
+[/list]
+[h2]前置[/h2]
+[list]
+[*]Slay the Spire 2 public-beta [b]v0.115.0[/b]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127]BaseLib[/url]
+[/list]
+模组使用独立的 modded 存档档案，加载模组时 Steam 成就会被禁用（这是游戏自身行为）。

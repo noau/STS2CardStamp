@@ -1,0 +1,84 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1" InitialTargets="CheckGamePaths">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>STS2CardStamp</AssemblyName>
+    <RootNamespace>STS2CardStamp</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AppOutputBase>$(MSBuildProjectDirectory)\</AppOutputBase>
+    <PathMap>$(AppOutputBase)=.\</PathMap>
+    <GodotDisabledSourceGenerators>GodotPluginsInitializer</GodotDisabledSourceGenerators>
+    <NoWarn>$(NoWarn);MSB3270</NoWarn>
+    <RestoreConfigFile>$(MSBuildProjectDirectory)\nuget.config</RestoreConfigFile>
+
+    <!-- Game paths (override with -p:Sts2Path=... if needed) -->
+    <Sts2Path Condition="'$(Sts2Path)' == ''">D:\Game\Steam\steamapps\common\Slay the Spire 2</Sts2Path>
+    <Sts2DataDir>$(Sts2Path)\data_sts2_windows_x86_64</Sts2DataDir>
+    <ModsPath>$(Sts2Path)\mods\</ModsPath>
+    <ModDir>$(ModsPath)STS2CardStamp\</ModDir>
+    <GodotExe>$(MSBuildProjectDirectory)\Godot\Godot_v4.5.1-stable_win64_console.exe</GodotExe>
+  </PropertyGroup>
+
+  <!-- GodotSharp 4.5.1 comes from Godot.NET.Sdk. Harmony + game assembly come from the game folder. -->
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(Sts2DataDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="sts2">
+      <HintPath>$(Sts2DataDir)\sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- BaseLib (settings page + mod config UI). Provided at runtime by the Workshop BaseLib mod. -->
+  <ItemGroup>
+    <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.10" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- Loose assets read at runtime through ModStorage.ReadModFolderBytes (stamp icons). -->
+  <ItemGroup>
+    <ModAssets Include="assets\**\*" Exclude="assets\**\*.bak;assets\**\.gdignore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="STS2CardStamp\**" />
+    <EmbeddedResource Remove="STS2CardStamp\**" />
+    <None Include="project.godot" />
+    <None Include="export_presets.cfg" />
+    <None Include="STS2CardStamp\**\*" />
+  </ItemGroup>
+
+  <Target Name="CheckGamePaths">
+    <Error Text="Slay the Spire 2 data not found at '$(Sts2DataDir)' (set Sts2Path)" Condition="!Exists('$(Sts2DataDir)\sts2.dll')" />
+  </Target>
+
+  <Target Name="CopyToModsFolder" AfterTargets="PostBuildEvent">
+    <Message Text="Copying STS2CardStamp to $(ModDir)" Importance="high" />
+    <MakeDir Directories="$(ModDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDir)" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(ModDir)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Copy SourceFiles="$(MSBuildProjectName).json" DestinationFolder="$(ModDir)" />
+    <Copy SourceFiles="@(ModAssets)" DestinationFiles="@(ModAssets->'$(ModDir)assets\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+
+  <!-- Exports STS2CardStamp.pck (localization tables + mod_image.png) with Godot 4.5.1 into the mods folder. -->
+  <Target Name="ExportPck" AfterTargets="CopyToModsFolder" Condition="'$(IsInnerGodotExport)' != 'true' and Exists('$(GodotExe)')">
+    <Message Text="Exporting STS2CardStamp.pck with Godot 4.5.1" Importance="high" />
+    <Exec Command="&quot;$(GodotExe)&quot; --headless --path &quot;$(MSBuildProjectDirectory)&quot; --export-pack &quot;BasicExport&quot; &quot;$(ModDir)STS2CardStamp.pck&quot;"
+          EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"
+          ContinueOnError="WarnAndContinue" />
+  </Target>
+
+  <!-- Mirrors the deployed mod (without .pdb) into the Steam Workshop workspace: workshop/upload/content/. -->
+  <Target Name="StageWorkshopContent" AfterTargets="ExportPck">
+    <ItemGroup>
+      <WorkshopContent Include="$(ModDir)**\*" Exclude="$(ModDir)**\*.pdb;$(ModDir)**\.gdignore" />
+    </ItemGroup>
+    <RemoveDir Directories="$(MSBuildProjectDirectory)\workshop\upload\content" />
+    <Copy SourceFiles="@(WorkshopContent)" DestinationFiles="@(WorkshopContent->'$(MSBuildProjectDirectory)\workshop\upload\content\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Message Text="Staged workshop/upload/content (@(WorkshopContent->Count()) files)" Importance="high" />
+  </Target>
+</Project>

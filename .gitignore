@@ -1,0 +1,25 @@
+# Build output / caches
+bin/
+obj/
+.vs/
+*.user
+*.suo
+.godot/
+*.translation
+
+# Local tools (not part of the repository)
+Godot/
+tools/ModUploader/
+
+# Mod uploader artifacts
+mod-uploader.log
+workshop/upload/mod-uploader.log
+workshop/upload/uploaded_content.txt
+workshop/upload/content/
+
+# Raw full-resolution screenshots (source material only; compressed previews are kept in workshop/upload/previews/)
+workshop/screenshots_src/
+
+# Local backups
+*.bak
+*.bak.ps1

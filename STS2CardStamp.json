@@ -1,0 +1,17 @@
+{
+  "id": "STS2CardStamp",
+  "name": "Card Stamp · 卡牌贴标",
+  "author": "noau",
+  "description": "Win standard runs with cards in your final deck to earn permanent Ascension stamps (A0-A10). Adds a Card Stamps compendium page, stamps on cards everywhere and a settings page. Pure cosmetic; no gameplay changes.",
+  "version": "v1.0.0",
+  "has_pck": true,
+  "has_dll": true,
+  "min_game_version": "0.115.0",
+  "dependencies": [
+    {
+      "id": "BaseLib",
+      "min_version": "3.4.10"
+    }
+  ],
+  "affects_gameplay": false
+}

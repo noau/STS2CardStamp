@@ -1,0 +1,12 @@
+{
+  "STS2CARDSTAMP.mod_title": "卡牌贴标",
+  "STS2CARDSTAMP-SHOW_STAMPS.title": "在卡牌上显示贴标",
+  "STS2CARDSTAMP-RESCAN_HISTORY.title": "重新扫描通关历史（可重复执行）",
+  "STS2CARDSTAMP-RESCAN.title": "重新扫描",
+  "STS2CARDSTAMP-RESET_PROFILE.title": "清空当前档案的贴标（重新扫描可恢复）",
+  "STS2CARDSTAMP-RESET.title": "重置",
+  "STS2CARDSTAMP-SUMMARY.title": "当前档案：{Count} 张卡已有贴标（{Detail}）",
+  "STS2CARDSTAMP-SCAN_RESULT.title": "已重新扫描 {Runs} 局：符合条件的胜利 {Eligible} 局，新增 {New} 枚贴标。",
+  "STS2CARDSTAMP-RESET_RESULT.title": "已清空当前档案的贴标。点“重新扫描”可从通关历史恢复。",
+  "STS2CARDSTAMP-NO_PROFILE.title": "当前没有已加载的档案。"
+}

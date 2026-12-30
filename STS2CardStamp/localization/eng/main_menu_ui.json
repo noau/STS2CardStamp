@@ -1,0 +1,12 @@
+{
+  "CARD_STAMP.title": "Card Stamps",
+  "STS2CARDSTAMP-PAGE_TITLE.title": "Card Stamps",
+  "STS2CARDSTAMP-COLORLESS.title": "Colorless",
+  "STS2CARDSTAMP-PROGRESS.title": "Stamped [color=#87ceeb]{Stamped} / {Total}[/color]   [color=#efc851]{Detail}[/color]",
+  "STS2CARDSTAMP-ONLY_STAMPED.title": "Only show stamped cards",
+  "STS2CARDSTAMP-EMPTY.title": "No cards to show.",
+  "STS2CARDSTAMP-NO_STAMP.title": "No stamp yet",
+  "STS2CARDSTAMP-TIERS.title": "Achieved: {Tiers}",
+  "STS2CARDSTAMP-TIERS_NONE.title": "Win a run with this card to earn a stamp.",
+  "STS2CARDSTAMP-ALL_STAMPED.title": "All cards in this pool are stamped!"
+}

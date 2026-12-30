@@ -1,0 +1,12 @@
+{
+  "CARD_STAMP.title": "卡牌贴标",
+  "STS2CARDSTAMP-PAGE_TITLE.title": "卡牌贴标",
+  "STS2CARDSTAMP-COLORLESS.title": "无色",
+  "STS2CARDSTAMP-PROGRESS.title": "已贴标 [color=#87ceeb]{Stamped} / {Total}[/color]   [color=#efc851]{Detail}[/color]",
+  "STS2CARDSTAMP-ONLY_STAMPED.title": "只看已有贴标",
+  "STS2CARDSTAMP-EMPTY.title": "没有可显示的卡牌。",
+  "STS2CARDSTAMP-NO_STAMP.title": "尚未获得贴标",
+  "STS2CARDSTAMP-TIERS.title": "已达成：{Tiers}",
+  "STS2CARDSTAMP-TIERS_NONE.title": "用这张卡赢下一局即可获得贴标。",
+  "STS2CARDSTAMP-ALL_STAMPED.title": "该卡池所有卡牌都已贴标！"
+}

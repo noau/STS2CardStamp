@@ -1,0 +1,9 @@
+{
+  "title": "Card Stamp · 卡牌贴标",
+  "description": null,
+  "visibility": "public",
+  "changeNote": "v1.0.0 - first release: Ascension stamps (A0-A10) for standard solo wins, Card Stamps compendium page, settings page, English + Simplified Chinese localization.",
+  "tags": ["Cosmetics"],
+  "dependencies": [3737335127],
+  "contentDescriptors": []
+}
